@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tião Command Center 🛠️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="logo">TIÃO <span>DASH</span></div>
+    <nav>
+      <div class="nav-item active" id="btn-painel" onclick="trocarTela('painel')">
+        <i data-lucide="layout-dashboard"></i> <span>Painel Principal</span>
+      </div>
+      <div class="nav-item" id="btn-estoque" onclick="trocarTela('estoque')">
+        <i data-lucide="package"></i> <span>Estoque de Peças</span>
+      </div>
+      <div class="nav-item" id="btn-servicos" onclick="trocarTela('servicos')">
+        <i data-lucide="wrench"></i> <span>Serviços</span>
+      </div>
+    </nav>
+  </div>
+
+  <main class="content">
+    
+    <!-- VIEW 1: PAINEL DE AGENDAMENTOS -->
+    <div id="view-painel" class="view">
+      <header class="main-header">
+        <div>
+          <h1>Painel de Agendamentos</h1>
+          <p id="current-date"></p>
+        </div>
+        <div class="status-indicator">
+          <span class="pulse"></span> Monitoramento Ativo
+        </div>
+      </header>
+      <div id="lista-agendamentos"></div>
+    </div>
+
+    <!-- VIEW 2: ESTOQUE DE PEÇAS (CRUD) -->
+    <div id="view-estoque" class="view hidden">
+      <header class="main-header">
+        <h1>Gerenciamento de Estoque</h1>
+      </header>
+
+      <div class="inventory-form-card">
+        <h3>Cadastrar / Editar Peça</h3>
+        <form id="form-peca">
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Nome da Peça</label>
+              <input type="text" id="inp-nome" required>
+            </div>
+            <div class="input-group">
+              <label>Marca</label>
+              <input type="text" id="inp-marca" required>
+            </div>
+            <div class="input-group">
+              <label>Modelo</label>
+              <input type="text" id="inp-modelo" required>
+            </div>
+            <div class="input-group">
+              <label>Preço (R$)</label>
+              <input type="number" id="inp-preco" step="0.01" required>
+            </div>
+            <div class="input-group">
+              <label>Quantidade</label>
+              <input type="number" id="inp-qtd" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-save">Salvar Peça</button>
+            <button type="button" class="btn-cancel" onclick="limparFormPeca()">Limpar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="inventory-full-card">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Peça</th>
+              <th>Veículo</th>
+              <th>Preço</th>
+              <th>Qtd.</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-estoque-completa"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 3: CATÁLOGO DE SERVIÇOS (CRUD) -->
+    <div id="view-servicos" class="view hidden">
+      <header class="main-header">
+        <h1>Catálogo de Serviços</h1>
+      </header>
+
+      <div class="inventory-form-card">
+        <h3>Cadastrar / Editar Serviço</h3>
+        <form id="form-servico">
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Categoria</label>
+              <input type="text" id="serv-cat" placeholder="Ex: Elétrica" required>
+            </div>
+            <div class="input-group">
+              <label>Nome do Serviço</label>
+              <input type="text" id="serv-nome" placeholder="Ex: Troca de Bateria" required>
+            </div>
+            <div class="input-group">
+              <label>Tempo Estimado</label>
+              <input type="text" id="serv-tempo" placeholder="Ex: 30MIN">
+            </div>
+            <div class="input-group">
+              <label>Mão de Obra (R$)</label>
+              <input type="number" id="serv-mao-obra" step="0.01" required>
+            </div>
+            <!-- CAMPO DESCRIÇÃO NO FORMULÁRIO -->
+            <div class="input-group" style="grid-column: span 2;">
+              <label>Descrição detalhada</label>
+              <input type="text" id="serv-desc" placeholder="Ex: Valor referente ao par ou apenas mão de obra">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-save">Salvar Serviço</button>
+            <button type="button" class="btn-cancel" onclick="limparFormServico()">Limpar / Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="inventory-full-card">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Categoria</th>
+              <th>Serviço e Detalhes</th>
+              <th>Tempo</th>
+              <th>Mão de Obra</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-servicos-completa"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
