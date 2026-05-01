@@ -1,0 +1,234 @@
+/* 
+   TIÃO DASH - CSS BLINDADO 
+   Foco: SPA com Grid Responsivo e Sidebar Fixa
+*/
+
+:root {
+  --bg: #f1f5f9;
+  --sidebar-bg: #0f172a;
+  --card-bg: #ffffff;
+  --primary: #2563eb;
+  --primary-light: #eff6ff;
+  --accent: #10b981;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --sidebar-width: 260px;
+}
+
+/* Reset Geral */
+* { 
+  box-sizing: border-box; 
+  font-family: 'Inter', sans-serif; 
+  margin: 0; 
+  padding: 0; 
+}
+
+body { 
+  display: flex; /* Mantém a sidebar e o conteúdo lado a lado */
+  background: var(--bg); 
+  color: var(--text-main); 
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Lógica de Troca de Telas (Views) */
+.view {
+  width: 100%;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.view.hidden {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sidebar Fixa */
+.sidebar { 
+  width: var(--sidebar-width); 
+  background: var(--sidebar-bg); 
+  color: white; 
+  padding: 2rem 1.5rem; 
+  position: fixed; /* Sidebar não move no scroll */
+  height: 100vh;
+  z-index: 100;
+}
+
+.logo { 
+  font-weight: 800; 
+  font-size: 1.5rem; 
+  letter-spacing: -1px; 
+  margin-bottom: 3rem; 
+}
+
+.logo span { color: var(--primary); }
+
+.nav-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  padding: 12px; 
+  border-radius: var(--radius); 
+  cursor: pointer;
+  color: #94a3b8; 
+  transition: all 0.2s;
+  margin-bottom: 8px;
+}
+
+.nav-item:hover { background: rgba(255, 255, 255, 0.05); color: white; }
+.nav-item.active { background: var(--primary); color: white; }
+
+/* Área de Conteúdo Principal */
+.content { 
+  flex: 1; 
+  margin-left: var(--sidebar-width); /* Dá o espaço exato da sidebar */
+  padding: 2.5rem;
+  min-width: 0; /* Impede que o conteúdo "vaze" ou quebre o grid */
+}
+
+/* Cabeçalho */
+.main-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 3rem; 
+}
+
+.main-header h1 { font-size: 1.8rem; font-weight: 800; }
+
+/* Grid de Agendamentos (O que estava quebrando) */
+.date-group { width: 100%; margin-bottom: 3rem; }
+
+.date-header { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  margin-bottom: 1.5rem; 
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.grid-cards { 
+  display: grid; 
+  /* Tenta colocar o máximo de cards de 320px na mesma linha */
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+  gap: 1.5rem; 
+  width: 100%;
+}
+
+/* Cards */
+.card { 
+  background: var(--card-bg); 
+  border-radius: var(--radius); 
+  padding: 1.5rem; 
+  border: 1px solid var(--border); 
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; }
+.vehicle-name { font-weight: 700; color: var(--text-main); }
+.time-badge { background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.8rem; }
+.symptom-box { background: #f8fafc; padding: 1rem; border-radius: 8px; font-size: 0.9rem; border-left: 4px solid var(--primary); margin-top: 1rem; line-height: 1.4; }
+
+/* Estilo da Tabela de Estoque */
+.inventory-full-card { 
+  background: white; 
+  padding: 1.5rem; 
+  border-radius: var(--radius); 
+  border: 1px solid var(--border);
+  overflow-x: auto; /* Permite scroll horizontal em tabelas grandes se necessário */
+}
+
+.inventory-table { width: 100%; border-collapse: collapse; }
+.inventory-table th { text-align: left; padding: 1rem; border-bottom: 2px solid var(--border); color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; }
+.inventory-table td { padding: 1rem; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+.inventory-table tr:hover { background: #f8fafc; }
+
+/* Status Live */
+.status-indicator { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); }
+.pulse { width: 10px; height: 10px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .sidebar { width: 80px; padding: 2rem 0.5rem; }
+  .logo, .nav-item span { display: none; }
+  .content { margin-left: 80px; }
+}
+
+/* Estilos do Formulário de Estoque */
+.inventory-form-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.inventory-form-card h3 { margin-bottom: 1.5rem; font-size: 1.1rem; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.form-actions { display: flex; gap: 10px; }
+
+.btn-save {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-cancel {
+  background: #f1f5f9;
+  color: var(--text-muted);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Estilo dos Botões de Ação na Tabela */
+.btn-edit, .btn-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  transition: 0.2s;
+}
+
+.btn-edit { color: var(--primary); }
+.btn-delete { color: #ef4444; }
+
+.btn-edit:hover { opacity: 0.7; }
+.btn-delete:hover { opacity: 0.7; }
