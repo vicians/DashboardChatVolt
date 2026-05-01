@@ -1,7 +1,7 @@
 # 🛠️ Command Center - Gestão Inteligente
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow?style=for-the-badge&logo=github" alt="Status">
+  <img src="https://img.shields.io/badge/Status-Concluído-brightgreen?style=for-the-badge&logo=github" alt="Status">
   <img src="https://img.shields.io/badge/Stack-Full--Stack-blue?style=for-the-badge" alt="Stack">
   <img src="https://img.shields.io/badge/Database-Supabase-green?style=for-the-badge&logo=supabase" alt="Supabase">
   <img src="https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel" alt="Vercel">
